@@ -1,0 +1,17 @@
+{
+  "name": "universal-data-recovery-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Data Recovery Pro - mobile-first recovery interface and Android APK build",
+  "scripts": {
+    "build": "echo 'Static web app ready'",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
