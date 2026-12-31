@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Universal Data Recovery Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark">✦</div>
+  <div class="brand"><strong>Universal Data</strong><span>RECOVERY PRO</span></div>
+  <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><i></i> SMART RECOVERY CENTER</div>
+    <h1>Recover what<br><em>matters.</em></h1>
+    <p>Find and organize accessible photos, videos, documents and more.</p>
+    <div class="storage">
+      <div class="storage-icon">▣</div>
+      <div class="storage-copy"><b>Device file access</b><small>Choose files or a folder to inspect</small></div>
+      <span class="secure">PRIVATE</span>
+    </div>
+    <button class="primary" id="chooseBtn"><span>＋</span> Choose files to scan</button>
+    <input id="fileInput" type="file" multiple hidden>
+  </section>
+
+  <section class="section-head"><div><small>RECOVERY TOOLS</small><h2>Scan categories</h2></div><span class="count">8 TYPES</span></section>
+  <section class="categories" id="categories">
+    <button class="category active" data-type="all"><span class="cat-icon blue">▦</span><b>Everything</b><small>All selected files</small></button>
+    <button class="category" data-type="image"><span class="cat-icon pink">▧</span><b>Photos</b><small>JPG · PNG · WEBP</small></button>
+    <button class="category" data-type="video"><span class="cat-icon violet">▷</span><b>Videos</b><small>MP4 · MOV · MKV</small></button>
+    <button class="category" data-type="audio"><span class="cat-icon orange">♫</span><b>Audio</b><small>MP3 · WAV · M4A</small></button>
+    <button class="category" data-type="document"><span class="cat-icon teal">▤</span><b>Documents</b><small>PDF · DOC · TXT</small></button>
+    <button class="category" data-type="archive"><span class="cat-icon gold">▣</span><b>Archives</b><small>ZIP · RAR · 7Z</small></button>
+    <button class="category" data-type="apk"><span class="cat-icon green">⬡</span><b>APK files</b><small>Android packages</small></button>
+    <button class="category" data-type="whatsapp"><span class="cat-icon whatsapp">◉</span><b>WhatsApp</b><small>Accessible media</small></button>
+  </section>
+
+  <section class="scan-card">
+    <div class="scan-top"><div><small>SCAN MODE</small><h2>Choose scan depth</h2></div><span class="pulse">● READY</span></div>
+    <div class="modes">
+      <button class="mode selected" data-mode="quick"><span>⚡</span><b>Quick Scan</b><small>Fast file inspection</small></button>
+      <button class="mode" data-mode="deep"><span>⌁</span><b>Deep Scan</b><small>Extended file review</small></button>
+    </div>
+    <button class="secondary" id="scanBtn">Start scan <span>→</span></button>
+    <div class="progress-wrap" id="progressWrap" hidden><div class="progress-label"><b id="progressText">Preparing scan…</b><span id="progressPct">0%</span></div><div class="track"><div id="progressBar"></div></div></div>
+    <p class="fineprint">Scans only files you select or that Android makes accessible. This does not restore permanently deleted or overwritten data.</p>
+  </section>
+
+  <section class="results">
+    <div class="section-head"><div><small>YOUR LIBRARY</small><h2>Scan results <span id="resultCount" class="result-pill">0</span></h2></div><button class="text-btn" id="selectAll">Select all</button></div>
+    <div id="empty" class="empty"><div>⌕</div><b>No files scanned yet</b><p>Choose accessible files, then start a scan to view results here.</p></div>
+    <div id="fileList" class="file-list"></div>
+    <div class="restore-bar" id="restoreBar" hidden><span id="selectedCount">0 selected</span><button id="restoreBtn">Restore selected ↓</button></div>
+  </section>
+  <section class="safe-note"><span>✓</span><div><b>Your files stay on your device</b><p>Selected items are handled locally. No upload to a recovery server.</p></div></section>
+</main>
+<footer>UNIVERSAL DATA RECOVERY PRO <span>VERSION 1.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
