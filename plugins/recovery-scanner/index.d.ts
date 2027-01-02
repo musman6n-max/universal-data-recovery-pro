@@ -15,3 +15,5 @@ export interface RecoveryScannerPlugin extends Plugin {
     total: number;
   }>;
 }
+declare const RecoveryScanner: RecoveryScannerPlugin;
+export default RecoveryScanner;
