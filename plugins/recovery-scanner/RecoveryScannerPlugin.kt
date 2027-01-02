@@ -1,5 +1,7 @@
 package com.universaldatarecovery.scanner
 
+import com.getcapacitor.annotation.CapacitorPlugin
+import com.getcapacitor.annotation.Permission
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
