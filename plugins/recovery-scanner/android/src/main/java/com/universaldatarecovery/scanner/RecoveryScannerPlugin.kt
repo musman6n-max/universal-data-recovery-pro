@@ -65,6 +65,21 @@ private fun folderPicked(call: PluginCall, result: ActivityResult) {
         try {
             val flags = result.data?.flags ?: 0
 
+val permissionFlags = flags and (
+    Intent.FLAG_GRANT_READ_URI_PERMISSION or
+    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+)
+
+if (permissionFlags == 0) {
+    call.reject("Folder permission not granted")
+    return
+}
+
+context.contentResolver.takePersistableUriPermission(
+    uri,
+    permissionFlags
+)
+
             context.contentResolver.takePersistableUriPermission(
                 uri,
                 flags and (
