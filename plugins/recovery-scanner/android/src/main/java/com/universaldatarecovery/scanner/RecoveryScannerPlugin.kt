@@ -11,6 +11,10 @@ import com.getcapacitor.annotation.Permission
 import com.getcapacitor.annotation.PermissionCallback
 import org.json.JSONArray
 import org.json.JSONObject
+import android.app.Activity
+import android.content.Intent
+import com.getcapacitor.ActivityResult
+import com.getcapacitor.annotation.ActivityCallback
 
 @CapacitorPlugin(
 name = "RecoveryScanner",
@@ -40,7 +44,47 @@ Manifest.permission.READ_EXTERNAL_STORAGE
 ]
 )
 class RecoveryScannerPlugin : Plugin() {
+@PluginMethod
+fun chooseFolder(call: PluginCall) {
+    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+    startActivityForResult(call, intent, "folderPicked")
+}
 
+@ActivityCallback
+private fun folderPicked(call: PluginCall, result: ActivityResult) {
+    if (call == null) return
+
+    if (result.resultCode == Activity.RESULT_OK) {
+        val uri = result.data?.data
+
+        if (uri == null) {
+            call.reject("No folder selected")
+            return
+        }
+
+        try {
+            val flags = result.data?.flags ?: 0
+
+            context.contentResolver.takePersistableUriPermission(
+                uri,
+                flags and (
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                )
+            )
+
+            val response = JSObject()
+            response.put("uri", uri.toString())
+            response.put("name", uri.lastPathSegment ?: "Selected Folder")
+
+            call.resolve(response)
+        } catch (e: Exception) {
+            call.reject("Folder permission failed: ${e.message}")
+        }
+    } else {
+        call.reject("Folder selection cancelled")
+    }
+}
 @PluginMethod  
 fun scanFiles(call: PluginCall) {  
     val type = call.getString("type", "all") ?: "all"  
