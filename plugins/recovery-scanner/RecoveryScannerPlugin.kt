@@ -1,7 +1,7 @@
 package com.universaldatarecovery.scanner
 
-import com.getcapacitor.annotation.CapacitorPlugin
-import com.getcapacitor.annotation.Permission
+package com.universaldatarecovery.scanner
+
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
@@ -10,6 +10,7 @@ import android.Manifest
 import com.getcapacitor.*
 import com.getcapacitor.annotation.CapacitorPlugin
 import com.getcapacitor.annotation.Permission
+import com.getcapacitor.annotation.PermissionCallback
 import org.json.JSONArray
 import org.json.JSONObject
 
