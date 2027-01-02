@@ -1,6 +1,12 @@
+
 import type { Plugin } from '@capacitor/core';
 
 export interface RecoveryScannerPlugin extends Plugin {
+  chooseFolder(): Promise<{
+    uri: string;
+    name: string;
+  }>;
+
   scanFiles(options?: {
     type?: 'image' | 'video' | 'audio' | 'all';
   }): Promise<{
@@ -15,5 +21,6 @@ export interface RecoveryScannerPlugin extends Plugin {
     total: number;
   }>;
 }
+
 declare const RecoveryScanner: RecoveryScannerPlugin;
 export default RecoveryScanner;
